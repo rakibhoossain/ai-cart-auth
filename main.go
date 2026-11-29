@@ -562,7 +562,7 @@ func handleTwoFactorVerifyBackup(w http.ResponseWriter, r *http.Request) {
 
 	var req struct {
 		Code         string   `json:"code"`
-		BackupHashes []string `json:"backupHashes"`
+		BackupHashes []string `json:"backup_hashes"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		jsonError(w, http.StatusBadRequest, "Invalid request payload")
@@ -574,8 +574,8 @@ func handleTwoFactorVerifyBackup(w http.ResponseWriter, r *http.Request) {
 	jsonResponse(w, http.StatusOK, map[string]interface{}{
 		"success": true,
 		"data": map[string]interface{}{
-			"valid":           valid,
-			"remainingHashes": remaining,
+			"valid":            valid,
+			"remaining_hashes": remaining,
 		},
 	})
 }
@@ -591,11 +591,11 @@ func handlePasskeyGenerateRegisterOptions(w http.ResponseWriter, r *http.Request
 	}
 
 	var req struct {
-		UserID     string `json:"userId"`
-		UserEmail  string `json:"userEmail"`
-		UserName   string `json:"userName"`
-		RPID       string `json:"rpId"`
-		RPName     string `json:"rpName"`
+		UserID     string `json:"user_id"`
+		UserEmail  string `json:"user_email"`
+		UserName   string `json:"user_name"`
+		RPID       string `json:"rp_id"`
+		RPName     string `json:"rp_name"`
 		Attachment string `json:"attachment"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -646,8 +646,8 @@ func handlePasskeyGenerateAuthOptions(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var req struct {
-		RPID               string   `json:"rpId"`
-		AllowCredentialIDs []string `json:"allowCredentialIds"`
+		RPID               string   `json:"rp_id"`
+		AllowCredentialIDs []string `json:"allow_credential_ids"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		jsonError(w, http.StatusBadRequest, "Invalid request payload")

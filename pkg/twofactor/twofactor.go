@@ -19,8 +19,8 @@ import (
 type GenerateResult struct {
 	Secret       string   `json:"secret"`
 	URI          string   `json:"uri"`
-	BackupCodes  []string `json:"backupCodes"`
-	BackupHashes []string `json:"backupHashes"`
+	BackupCodes  []string `json:"backup_codes"`
+	BackupHashes []string `json:"backup_hashes"`
 }
 
 // GenerateSecret creates a new Base32 TOTP secret, standard otpauth URI, and 10 single-use backup recovery codes

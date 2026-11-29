@@ -61,45 +61,45 @@ type ClientData struct {
 
 // RegistrationVerificationInput contains parameters sent to verify passkey registration
 type RegistrationVerificationInput struct {
-	ExpectedChallenge string   `json:"expectedChallenge"`
-	ExpectedOrigin    string   `json:"expectedOrigin"`
-	ExpectedRPID      string   `json:"expectedRpId"`
-	CredentialID      string   `json:"credentialId"`
-	ClientDataJSON    string   `json:"clientDataJSON"`
-	AttestationObject string   `json:"attestationObject,omitempty"`
-	PublicKey         string   `json:"publicKey,omitempty"`
-	DeviceType        string   `json:"deviceType,omitempty"`
+	ExpectedChallenge string   `json:"expected_challenge"`
+	ExpectedOrigin    string   `json:"expected_origin"`
+	ExpectedRPID      string   `json:"expected_rp_id"`
+	CredentialID      string   `json:"credential_id"`
+	ClientDataJSON    string   `json:"client_data_json"`
+	AttestationObject string   `json:"attestation_object,omitempty"`
+	PublicKey         string   `json:"public_key,omitempty"`
+	DeviceType        string   `json:"device_type,omitempty"`
 	Transports        []string `json:"transports,omitempty"`
 }
 
 // RegistrationResult is the verified credential details to be stored in the database
 type RegistrationResult struct {
-	CredentialID string `json:"credentialId"`
-	PublicKey    string `json:"publicKey"`
+	CredentialID string `json:"credential_id"`
+	PublicKey    string `json:"public_key"`
 	Counter      int64  `json:"counter"`
-	DeviceType   string `json:"deviceType"`
-	BackedUp     bool   `json:"backedUp"`
+	DeviceType   string `json:"device_type"`
+	BackedUp     bool   `json:"backed_up"`
 	Transports   string `json:"transports"`
 }
 
 // AuthenticationVerificationInput contains parameters sent to verify passkey authentication
 type AuthenticationVerificationInput struct {
-	ExpectedChallenge string `json:"expectedChallenge"`
-	ExpectedOrigin    string `json:"expectedOrigin"`
-	ExpectedRPID      string `json:"expectedRpId"`
-	CredentialID      string `json:"credentialId"`
-	ClientDataJSON    string `json:"clientDataJSON"`
-	AuthenticatorData string `json:"authenticatorData,omitempty"`
+	ExpectedChallenge string `json:"expected_challenge"`
+	ExpectedOrigin    string `json:"expected_origin"`
+	ExpectedRPID      string `json:"expected_rp_id"`
+	CredentialID      string `json:"credential_id"`
+	ClientDataJSON    string `json:"client_data_json"`
+	AuthenticatorData string `json:"authenticator_data,omitempty"`
 	Signature         string `json:"signature,omitempty"`
-	ClientCounter     int64  `json:"clientCounter"`
-	StoredCounter     int64  `json:"storedCounter"`
+	ClientCounter     int64  `json:"client_counter"`
+	StoredCounter     int64  `json:"stored_counter"`
 }
 
 // AuthenticationResult contains the verified authentication outcome
 type AuthenticationResult struct {
 	Success      bool   `json:"success"`
-	CredentialID string `json:"credentialId"`
-	NewCounter   int64  `json:"newCounter"`
+	CredentialID string `json:"credential_id"`
+	NewCounter   int64  `json:"new_counter"`
 }
 
 // GenerateRandomChallenge returns a secure 32-byte Base64URL string
